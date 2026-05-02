@@ -1,5 +1,7 @@
 # Stock-Guard Backend
 
+![Swagger UI Preview](docs/swagger-ui.png)
+
 Production-style Spring Boot backend for Smart Supply Chain Fraud & Inventory Intelligence.
 
 ## Tech Stack
