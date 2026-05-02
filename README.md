@@ -29,11 +29,48 @@ Production-style Spring Boot backend for Smart Supply Chain Fraud & Inventory In
 - `audit`
 
 ## Setup
-1. Create MySQL database (or let app auto-create): `stock_guard`.
-2. Update DB credentials in `src/main/resources/application.properties`.
+1. Copy `.env.example` to `.env`.
+2. Update values in `.env` (especially `DB_PASSWORD` and `JWT_SECRET`).
 3. Run:
    - `./mvnw spring-boot:run` (Linux/macOS)
    - `mvnw.cmd spring-boot:run` (Windows)
+
+### Environment Variables
+
+The app reads config from environment variables with local defaults:
+
+- `DB_URL`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+- `JWT_SECRET`
+- `JWT_EXPIRATION_MS`
+- `JPA_DDL_AUTO`
+- `JPA_SHOW_SQL`
+
+## Docker Setup
+
+Run app + MySQL together:
+
+- `docker compose up --build`
+
+Services:
+- App: `http://localhost:8080`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+
+To stop:
+- `docker compose down`
+
+To stop and remove DB volume:
+- `docker compose down -v`
+
+## CI
+
+GitHub Actions workflow is added at `.github/workflows/ci.yml`.
+
+On every push and pull request, it:
+- Starts MySQL service
+- Sets required environment variables
+- Runs `./mvnw test`
 
 ## API Base
 - `http://localhost:8080`
